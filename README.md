@@ -1,68 +1,75 @@
-# Automated Research Briefing & Obsidian Knowledge Base
+# Daily Research
 
 ![Obsidian](https://img.shields.io/badge/Obsidian-Knowledge%20Base-7C3AED?style=flat&logo=obsidian&logoColor=white)
 ![Markdown](https://img.shields.io/badge/Format-Markdown-000000?style=flat&logo=markdown&logoColor=white)
 ![Workflow](https://img.shields.io/badge/Workflow-Codex%20Automated-10B981?style=flat)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An automated academic literature tracking, knowledge-graph management, and research ideation workflow powered by **Codex** and **Obsidian**.
+Daily Research is a Codex skill for tracking academic literature, saving selected papers to an Obsidian vault, and turning a week's findings into a research plan. It uses Markdown, YAML frontmatter, and native Obsidian wikilinks.
 
-Designed to eliminate information overload and fragmented reading notes, this repository turns daily frontier paper tracking into a structured, auto-linked Obsidian knowledge base and weekly actionable research plans.
+## Example Research Focus
 
----
+The skill ships with four example topics. Replace them with topics from any discipline, such as computer vision, biomedicine, finance, physics, or the social sciences.
 
-## Research Focus
-
-- **Large Language Models (LLMs)** — Reasoning, hallucination mitigation, and context utilization
-- **Sentence Decontextualization** — Context-independent rewriting and discourse-level fidelity
-- **Multi-hop Question Answering** — Evidence retrieval, reasoning chains, and multi-step verification
-- **LLM + Multimodal Applications** — Cross-modal alignment, grounding, and applied multimodal systems
-
----
+- **Large language models** — Reasoning, hallucination mitigation, and context use.
+- **Sentence decontextualization** — Context-independent rewriting and fidelity to the source.
+- **Multi-hop question answering** — Evidence retrieval, reasoning chains, and verification.
+- **Multimodal LLM applications** — Cross-modal alignment, grounding, and evaluation.
 
 ## Key Features
 
-### 1. Automated Daily Research Briefing
-- **Strict Quality & Time Window**: Curates exactly 5 high-signal items per day published within the last 48 hours (falling back to 7 days marked as *catch-up* if fewer than 5 qualify; never padded with older work).
-- **Priority-Ranked Filtering**: Prioritizes peer-reviewed papers in top venues (Nature/Science/Cell, NeurIPS, ICML, ICLR, ACL, EMNLP, CVPR, etc.), strong preprints (arXiv), and notable datasets/benchmarks/open-source releases.
-- **Scannable Markdown Tables**: Groups papers by category with key takeaways, significance, verified primary links, and pre-formatted Obsidian wikilinks (`[[Paper - ...]]`) for one-click note creation.
+- **Daily briefing.** The target is five items from the past 48 hours. If needed, the skill fills the remaining slots with items from the past seven days labeled *Catch-up*. It reports a shortfall when fewer qualify. It prioritizes peer-reviewed research, substantive preprints, datasets and tool releases, and other technically meaningful developments in that order. Each item includes a verified date and primary link.
+- **Selective paper ingestion.** Scan the briefing's Markdown table and ask Codex to save the papers you choose. The skill files each note by category, updates the category hub and overall paper index, and links the note to its source briefing and relevant existing notes. View the connections in Obsidian's native Graph View.
+- **Optional weekly review.** Review the previous seven days for open questions, compare the closest prior work, and design a minimal validation plan with Go/No-Go criteria and resource constraints.
 
-### 2. Obsidian Knowledge Base & Auto-Graph Linking
-- **Zero Paid Plugin Dependencies**: Built purely on native Markdown, YAML Frontmatter, and standard Obsidian Wikilinks (`[[...]]`).
-- **3-Tier Graph Topology**:
-  - `L0 Overview` — Central hub linking all research categories.
-  - `L1 Category MOCs` — Dedicated hub notes per topic aggregating papers in that category.
-  - `L2 Paper Notes` — Structured notes stored in categorized folders with automatic upward links to their category, source briefing, and related papers.
-- **No Orphan Nodes**: Every newly ingested paper automatically updates its category MOC and cross-links to related works, organically growing your Obsidian **Graph View**.
-
-### 3. Weekly Idea Discovery (Every Saturday)
-- Synthesizes the past 7 days of frontier papers across all four research directions to surface recurring bottlenecks.
-- Generates a grounded, one-page **CCF-A Level Research Plan** following a strict 4-step methodology:
-  1. **Scope & Motivation**: Review classic and recent baselines, assumptions, and limitations (strictly separating paper claims from hypotheses).
-  2. **Inconsistency Entry Point**: Target concrete failure modes and inconsistencies, verifying inference-time feasibility under real GPU constraints.
-  3. **Substantive Difference**: Compare item-by-item against the closest existing paper to ensure genuine novelty rather than rebranding.
-  4. **Go/No-Go Minimal Experiment**: Design a lightweight validation plan on open-source baselines and public datasets with clear pass/fail criteria before full-scale training.
-
----
-
-## Workflow Architecture
+## Workflow
 
 ```mermaid
 flowchart LR
-    A[Daily Research Task] -->|5 Verified Papers| B[Categorized Markdown Table]
-    B -->|Select High-Value Papers| C[One-Click Paper Ingestion]
-    C -->|Auto-Categorize & Wikilink| D[Obsidian Vault & Graph View]
-    B -->|Weekly Review| E[Saturday Idea Discovery]
-    D -->|Existing Baselines| E
-    E -->|4-Step Methodology| F[Go/No-Go Research Plan]
-
+    A[Primary research sources] --> B[Daily briefing table]
+    B -->|Select a paper| C[Obsidian paper note and category hub]
+    B --> D[Optional weekly review]
+    C --> D
+    D --> E[Minimal validation plan]
 ```
 
----
+## Quick Start
+
+1. **Fork or clone.** Click **Fork** on GitHub if you want your own copy, then copy its HTTPS URL from **Code**. To work from the original repository, use the commands below. If you forked it, substitute your fork's URL.
+
+   ```bash
+   git clone https://github.com/stargrey612/daily-research.git
+   cd daily-research
+   ```
+
+2. **Open the project in Codex and choose a vault.** Open the checkout as your Codex workspace. For linked notes, create or open a vault in Obsidian and give Codex its local folder. A separate vault keeps personal briefings and reading notes out of the project checkout. You can run the briefing in chat before setting up a vault.
+3. **Run your first briefing.** Ask Codex to use `$daily-research` with this prompt. Edit the topic and time zone before use. Add the same prompt to a recurring Codex task if you want scheduled runs.
+
+   ```text
+   Use $daily-research to create today's research briefing.
+   TOPIC: large language models, sentence decontextualization, multi-hop question answering, and multimodal LLM applications
+   Time zone: UTC
+   ```
+
+### Adapt to Your Own Research Field
+
+1. **Replace `TOPIC` in the prompt.** Enter your topics or research questions. Use the same settings in any scheduled runs.
+2. **Choose category hub names.** Tell Codex which categories to use. For example, a biomedicine vault could use *Clinical Trials*, *Methods*, and *Datasets and Cohorts*. Category hubs live in `01_Categories/` and paper notes live under `02_Papers/<Category>/`.
+3. **Adjust the templates as needed.** Edit the [paper template](.agents/skills/daily-research/assets/Paper_Template.md) and [category hub template](.agents/skills/daily-research/assets/Category_MOC_Template.md) for field-specific information, such as cohort size, market assumptions, or instrument calibration. Keep the graph links and source metadata so that notes remain connected and traceable.
+
+## Daily Usage
+
+- **Read the briefing.** Open the latest note in `03_Daily_Briefings/` in your vault or read it in Codex.
+- **Save a selected work.** Tell Codex “Ingest item 2 from today's briefing” or “Ingest this paper” with a title, link, or PDF. A briefing's wikilinks point to the corresponding notes once ingested. Clicking an unresolved link in Obsidian opens a blank note, while the skill fills the template and updates the indexes.
+- **Explore the graph.** In Obsidian's Graph View, color groups using searches such as `path:01_Categories` and `path:02_Papers`. Enable **Existing files only** to hide placeholders for unselected papers. [Obsidian Graph View help](https://obsidian.md/help/plugins/graph)
+- **Run a weekly review.** Ask Codex “Use `$daily-research` to review the past seven days for promising research questions.” Set up a separate recurring task if you want a weekly run.
 
 ## Repository Structure
 
 ```text
 .
+|-- .gitignore
+|-- LICENSE
 |-- README.md
 `-- .agents/
     `-- skills/
@@ -78,40 +85,12 @@ flowchart LR
                 `-- weekly-review.md
 ```
 
-Open this checkout in Codex and invoke `$daily-research`, or add the skill folder to an existing project's `.agents/skills/` directory. Configure your own local Obsidian vault and use “Run today's briefing” or “Ingest item 2 from today's briefing.”
+To use the skill in an existing Codex project, copy the complete `.agents/skills/daily-research/` folder into that project's `.agents/skills/` directory.
 
-The daily target is five items. A smaller set is valid when fewer qualify in the seven-day window. Set up schedules separately if you want recurring runs. For a separate vault, keep the checkout as the Codex workspace and point the skill to the vault you already use.
+## Contributing
 
----
+Open a GitHub issue or pull request to share better prompts, reusable Obsidian templates, source-verification improvements, or examples from other disciplines. Include the problem the change addresses and an example using public sources or synthetic notes.
 
-## Quick Start
+## License
 
-1. **Clone the repository**
-```bash
-git clone <your-repo-url>
-cd <your-repo-name>
-
-```
-
-
-2. **Open in Obsidian**
-* Launch [Obsidian](https://obsidian.md/), select **Open folder as vault**, and choose this repository folder.
-
-
-3. **Configure Graph View (Optional)**
-* Open **Graph View** in Obsidian and add color groups by folder path (e.g., `path:01_Categories`, `path:02_Papers`) to visually distinguish hub nodes and paper categories.
-
-
-4. **Run Scheduled Codex Tasks**
-* **Daily**: Generates today's categorized briefing table and verifies all source links.
-* **Saturday**: Reviews the week's papers and outputs a compute-aware, one-page Go/No-Go research plan.
-
-
-
----
-
-## Daily Usage
-
-* **Reading Briefings**: Open the latest daily briefing note in Obsidian to scan the categorized summary table.
-* **Ingesting a Paper**: Click any pre-filled `[[Paper - ...]]` link in the table, or instruct Codex to ingest a specific paper (by briefing index, title, or URL). Codex will generate the structured note, file it under the matching category, and update the category MOC links automatically.
-* **Customization**: Update the target topics, category names, or note templates directly in your prompts and template files to adapt the workflow to any research domain.
+Released under the [MIT License](LICENSE).
