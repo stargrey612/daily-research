@@ -1,5 +1,5 @@
 ---
-type: paper
+type: ""
 title: ""
 date:
 venue: ""
@@ -7,12 +7,15 @@ category: ""
 url: ""
 doi: ""
 arxiv_id: ""
-status: to-read
-tags: [paper]
+work_id: ""
+status: ""
+tags: []
 briefing: []
 ---
 
 # {{title}}
+
+<!-- Fill type, default tag, and status for the selected work using the ingestion reference. -->
 
 ## Graph connections
 
@@ -20,13 +23,13 @@ briefing: []
 - Source briefing or reading inbox:
 - Related topics:
 
-## Research question
+## Research question or purpose
 
-## Method
+## Method or scope
 
-## Key results
+## Key results or release evidence
 
-| Dataset or setting | Metric | Reported result | Baseline or control | Source location |
+| Dataset or setting | Metric or evidence | Reported result | Baseline or control | Source location |
 | --- | --- | --- | --- | --- |
 
 ## Limitations and open checks
